@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskFlow Pro - Gestión de Tareas Profesional</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-brand">
+                <i class="fas fa-tasks"></i>
+                <h1>TaskFlow Pro</h1>
+            </div>
+            
+            <div class="header-actions">
+                <button class="header-btn" id="themeToggle" title="Cambiar tema">
+                    <i class="fas fa-moon"></i>
+                </button>
+                
+                <button class="header-btn" id="settingsBtn" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+            </div>
+        </header>
+        
+        <!-- Main Layout -->
+        <div class="main-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <nav class="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item">
+                            <a href="#dashboard" class="nav-link active" data-view="dashboard">
+                                <i class="fas fa-tachometer-alt"></i>
+                                <span>Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#tasks" class="nav-link" data-view="tasks">
+                                <i class="fas fa-tasks"></i>
+                                <span>Mis Tareas</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#calendar" class="nav-link" data-view="calendar">
+                                <i class="fas fa-calendar-alt"></i>
+                                <span>Calendario</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a href="#analytics" class="nav-link" data-view="analytics">
+                                <i class="fas fa-chart-pie"></i>
+                                <span>Analíticas</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </aside>
+            
+            <!-- Main Content -->
+            <main class="main-content">
+                <div class="content-header">
+                    <h2 id="currentView">Dashboard</h2>
+                    
+                    <div class="content-actions">
+                        <button class="btn btn-primary" id="addTaskBtn">
+                            <i class="fas fa-plus"></i>
+                            Nueva Tarea
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="content-body" id="contentContainer">
+                    <!-- Content loads here -->
+                </div>
+            </main>
+        </div>
+        
+        <!-- Settings Modal -->
+        <div class="modal" id="settingsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Configuración</h2>
+                    <button class="modal-close" onclick="document.getElementById('settingsModal').classList.remove('active')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <div class="settings-section">
+                        <h3>Preferencias</h3>
+                        <p>Configuración próximamente...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Task Modal -->
+        <div class="modal" id="taskModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Nueva Tarea</h2>
+                    <button class="modal-close" onclick="document.getElementById('taskModal').classList.remove('active')">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                
+                <div class="modal-body">
+                    <form id="taskModalForm">
+                        <div class="form-group">
+                            <label>Título *</label>
+                            <input type="text" name="taskText" required placeholder="¿Qué necesitas hacer?">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label>Proyecto</label>
+                            <select name="project">
+                                <option value="Personal">Personal</option>
+                                <option value="Trabajo">Trabajo</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" onclick="document.getElementById('taskModal').classList.remove('active')">
+                                Cancelar
+                            </button>
+                            <button type="submit">
+                                Guardar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>
